@@ -56,7 +56,7 @@ YOLOv1 的网络架构可划分为三大部分：
 
 结构示意如下：
 
-![image-20260425234432442](model_train_result_picture\yolo_structure.png)
+![image-20260425234432442](model_train_result_picture/yolo_structure.png)
 
 输入：`448 × 448 × 3` 图像
 
@@ -78,7 +78,7 @@ YOLOv1 的网络架构可划分为三大部分：
 
 Orange Pi 5 Max 是一款基于瑞芯微 RK3588 的高性能单板计算机，采用八核 64 位 ARM 处理器（4×Cortex-A76 + 4×Cortex-A55），最高主频可达 2.4GHz，并配备 Mali-G610 GPU 和 6 TOPS 算力的 NPU，可在边缘端高效运行深度学习算法。设备支持 4GB/8GB/16GB（LPDDR5）内存，具备 HDMI、M.2 PCIe、2.5G 网口、USB3.0、40Pin 扩展排针等丰富接口，可运行 OrangePi OS、Android 13、Debian与 Ubuntu 等多种系统。凭借其高算力、低功耗与良好扩展性，Orange Pi 5 Max适用于 AI 推理、边缘计算与多媒体处理等应用场景。
 
-![image-20260425234638597](model_train_result_picture\orangepi.png)
+![image-20260425234638597](model_train_result_picture/orangepi.png)
 
 #### 2.2 为什么选择 Orange Pi 5 Max
 
@@ -167,13 +167,13 @@ Orange Pi 5 Max 是一款基于瑞芯微 RK3588 的高性能单板计算机，�
 
 从训练曲线可以观察到模型的学习过程表现优异：
 
-![image-20260425231731785](model_train_result_picture\learning_produce.png)
+![image-20260425231731785](model_train_result_picture/learning_produce.png)
 
 训练损失（train/loss）从初始的约 0.97 持续平稳下降至 0.03 左右，下降曲线光滑，表明模型在训练集上学习充分。验证损失（val/loss）在前 10 个 epoch 有较大波动（最高达 0.7），随后快速下降并在第 25个 epoch 后趋近于 0，表明模型泛化能力优秀。Top-1 准确率从初始的约 94%逐步上升，在第 20 个 epoch 后稳定在99%-100%。模型在约 25 个 epoch 后完全收敛，训练损失和验证损失均趋近于 0，且未出现验证损失反弹的过拟合现象，说明模型具有良好的泛化能力。
 
 2. 混淆矩阵分析
 
-![image-20260425231904688](model_train_result_picture\confusion_matrix.png)
+![image-20260425231904688](model_train_result_picture/confusion_matrix.png)
 
 从原始混淆矩阵（左）和归一化混淆矩阵（右）可以看出各类别的分类效果：
 
@@ -204,7 +204,7 @@ Orange Pi 5 Max 是一款基于瑞芯微 RK3588 的高性能单板计算机，�
 
 部署前首先检查 Orange Pi 5 Max 的组装完整性，确认主板、散热器、电源适配器连接正常无松动，检查 TF 卡存储模块正确安装，确认 CSI 摄像头排线连接牢固且方向正确，检查网络连接状态。
 
-![image-20260425232357515](model_train_result_picture\hardware.png)
+![image-20260425232357515](model_train_result_picture/hardware.png)
 
 2. Ubuntu 系统安装
 
@@ -218,7 +218,7 @@ Orange Pi 5 Max 是一款基于瑞芯微 RK3588 的高性能单板计算机，�
 
 在 Orange Pi 5 上编写垃圾分类实时推理程序，通过调用摄像头实时读取图像并执行检测，实现分类标签与置信度显示、四类垃圾识别结果输出，并支持连接显示屏进行可视化展示。
 
-![image-20260425232520095](model_train_result_picture\image_test.png)
+![image-20260425232520095](model_train_result_picture/image_test.png)
 
 经实测，推理程序在 Orange Pi 5 Max 上运行稳定，满足流畅实时检测要求。四类垃圾（其他垃圾、厨余垃圾、可回收垃圾、有害垃圾）基本都能被准确识别，分类标签与置信度实时显示在画面中，系统响应迅速，可视化效果良好。
 
